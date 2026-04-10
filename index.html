@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Ingeniería Informática Vital · Analogía Biológica</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231e3a8a'/%3E%3Cpath fill='%2300ff9d' d='M50 25 L65 45 L55 45 L55 65 L45 65 L45 45 L35 45 Z'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2ff;
+            color: #0b1e33;
+            line-height: 1.5;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark-mode {
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+        body.dark-mode .sidebar,
+        body.dark-mode .content-area,
+        body.dark-mode .intro-block,
+        body.dark-mode .header {
+            background: #1e293b;
+            border-color: #334155;
+        }
+        body.dark-mode .badge-item {
+            background: #334155;
+            color: #e2e8f0;
+        }
+        body.dark-mode .tree .tema-item:hover {
+            background: #334155;
+        }
+        body.dark-mode input,
+        body.dark-mode select,
+        body.dark-mode textarea {
+            background: #0f172a;
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+        .header {
+            background: linear-gradient(135deg, #0f2b4b, #1e4b6a, #00b4d8);
+            border-radius: 2rem 2rem 1rem 1rem;
+            padding: 2rem 2rem 1.5rem;
+            margin-bottom: 2.5rem;
+            color: white;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.2);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #fff, #a0f0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logo span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #bfdbfe;
+            display: block;
+        }
+        .nav {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        .nav a, .nav button {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 3rem;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            transition: 0.2s;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .nav a:hover, .nav button:hover {
+            background: #ffffff;
+            color: #0f2b4b;
+            border-color: white;
+        }
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 1.5rem;
+            background: #1e4b6a;
+            color: white;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            z-index: 100;
+            transition: 0.2s;
+            border: 2px solid white;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+        .scroll-top:hover {
+            background: #00b4d8;
+            transform: scale(1.05);
+        }
+        .main-layout {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: nowrap;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 320px;
+            background: white;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            height: fit-content;
+            transition: background 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+        .content-area {
+            flex: 1;
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: background 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+        .tree {
+            list-style: none;
+            padding-left: 0;
+        }
+        .tree li {
+            margin: 0.5rem 0;
+            cursor: pointer;
+        }
+        .tree details {
+            margin-left: 0.5rem;
+        }
+        .tree summary {
+            font-weight: 600;
+            color: #1e4b6a;
+            cursor: pointer;
+            padding: 0.3rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .tree summary:hover {
+            color: #00b4d8;
+        }
+        .tree .tema-item {
+            padding-left: 1.8rem;
+            margin: 0.3rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+        .tree .tema-item.completado {
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+        .tree .tema-item:hover {
+            background: #eef2ff;
+            border-radius: 1rem;
+        }
+        .completado-badge {
+            font-size: 0.8rem;
+            color: #10b981;
+        }
+        .btn-completar {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-weight: 500;
+            margin-top: 1rem;
+            transition: 0.2s;
+        }
+        .btn-completar:hover {
+            background: #059669;
+        }
+        .mensaje-exito, .mensaje-error, .mensaje-info {
+            padding: 1rem;
+            border-radius: 40px;
+            text-align: center;
+            margin: 1rem 0;
+            display: none;
+        }
+        .mensaje-exito { background: #d4edda; color: #155724; }
+        .mensaje-error { background: #f8d7da; color: #721c24; }
+        .mensaje-info { background: #d1ecf1; color: #0c5460; }
+        .oculto { display: none; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        input, select, textarea {
+            padding: 0.85rem 1rem;
+            border: 1.5px solid #dde4ec;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            background: white;
+            outline: none;
+        }
+        input:focus, select:focus {
+            border-color: #1e4b6a;
+            box-shadow: 0 0 0 3px rgba(30,75,106,0.15);
+        }
+        .btn-submit {
+            background: #0f2b4b;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 40px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 2.5rem;
+        }
+        .btn-submit:hover {
+            background: #1e4b6a;
+        }
+        .footer-note {
+            text-align: center;
+            color: inherit;
+            opacity: 0.8;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+        .drawer {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 300px;
+            height: 100%;
+            background: white;
+            box-shadow: 2px 0 12px rgba(0,0,0,0.2);
+            z-index: 200;
+            transition: left 0.3s ease;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .drawer.open {
+            left: 0;
+        }
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 199;
+            display: none;
+        }
+        .drawer-overlay.open {
+            display: block;
+        }
+        .drawer h3 {
+            border-bottom: 2px solid #1e4b6a;
+            padding-bottom: 0.5rem;
+        }
+        .close-drawer {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            align-self: flex-end;
+            color: inherit;
+        }
+        .extra-details {
+            margin-top: 1.5rem;
+            padding: 0.8rem;
+            background: rgba(30,75,106,0.05);
+            border-radius: 1rem;
+            border-left: 3px solid #1e4b6a;
+        }
+        .extra-details summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: #1e4b6a;
+        }
+        .extra-text, .cita-texto {
+            margin-top: 0.8rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            padding-left: 1rem;
+            border-left: 2px solid #1e4b6a;
+        }
+        .arbol-resumen {
+            background: #f0f9f4;
+            padding: 1rem;
+            border-radius: 1rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            margin: 1rem 0;
+            color: #0b1e33;
+        }
+        body.dark-mode .arbol-resumen {
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+        @media (max-width: 800px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+        }
+        .toast-success {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'});"><i class="fas fa-arrow-up"></i></div>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1><i class="fas fa-dna"></i> Ingeniería Informática Vital</h1>
+                <span>Analogía Biológica · Paradigmas Emergentes · AADDNN</span>
+            </div>
+            <nav class="nav">
+                <button id="profileBtn"><i class="fas fa-user-circle"></i> Mi perfil</button>
+                <button id="darkModeToggle"><i class="fas fa-moon"></i> Modo oscuro</button>
+                <a href="#inicio"><i class="fas fa-rocket"></i> Inicio</a>
+                <a href="#clase"><i class="fas fa-book-open"></i> Clase</a>
+                <a href="#acerca"><i class="fas fa-info-circle"></i> Acerca</a>
+            </nav>
+        </header>
+
+        <!-- Contenido principal directo -->
+        <div id="contenidoPrincipal">
+            <div class="main-layout">
+                <div class="sidebar">
+                    <h3><i class="fas fa-sitemap"></i> Índice de Módulos</h3>
+                    <div id="arbolNavegacion"></div>
+                </div>
+                <div class="content-area">
+                    <div id="contenidoTema"></div>
+                    <button id="btnCompletarTema" class="btn-completar" style="display: none;">✓ Marcar como completado</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-note">⚡ Aprendizaje Vital · Analogía Biológica · Paradigmas 2026+</div>
+    </div>
+
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <div class="drawer" id="profileDrawer">
+        <button class="close-drawer" id="closeDrawerBtn">&times;</button>
+        <h3><i class="fas fa-user-graduate"></i> Mi perfil</h3>
+        <div class="user-info" id="drawerUserInfo">
+            <p><i class="fas fa-id-card"></i> <strong>Usuario:</strong> Invitado</p>
+            <p><i class="fas fa-chart-line"></i> <strong>Progreso:</strong> <span id="progresoStats">0%</span></p>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-success" style="display: none;"><i class="fas fa-check-circle"></i> <span id="toastMsg"></span></div>
+
+    <script>
+        // ======================== ESTRUCTURA DEL CURSO (INCRUSTADA) ========================
+        const estructuraGlobal = {
+  "pnf": "Ingeniería Informática Vital",
+  "trayectos": [
+    {
+      "id": "vital",
+      "titulo": "Fundamentos de Ingeniería Informática: Analogía Biológica y Paradigmas Emergentes",
+      "nivel": "Técnico Universitario Superior",
+      "duracion": "2 Semestres",
+      "semestres": [
+        {
+          "id": "sem1",
+          "titulo": "Semestre I: La Célula de la Computación (Fundamentos)",
+          "filosofia": "De la biología a la lógica digital",
+          "clases": [
+            {
+              "id": "clase1",
+              "titulo": "Módulo 1: Variables y Tipos de Datos — La Célula y la Molécula de la Información",
+              "descripcion": "La variable como unidad mínima de estado; tipos primitivos como moléculas; arrays y objetos como tejidos.",
+              "archivos": [],
+              "temas": [
+                {
+                  "id": "t1_1",
+                  "titulo": "Variables: células con identidad",
+                  "contenido": {
+                    "texto": "Una variable es una célula: tiene un nombre, un tipo y un valor. En biología, cada célula almacena información (ADN) y mantiene un estado (homeostasis). En programación, una variable guarda un dato que puede cambiar durante la ejecución. Por ejemplo, `int glucosaSangre = 90;` es análogo a la concentración de glucosa en la sangre en un momento dado.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "Comprender la analogía célula-variable facilita la abstracción de la memoria.",
+                    "Los tipos primitivos (int, float, boolean) son moléculas elementales."
+                  ],
+                  "resumenArbol": "VARIABLE\n│\n├── CÉLULA\n│   ├── Nombre → identificador\n│   ├── Tipo → primitivo (molécula)\n│   └── Valor → estado actual\n├── ESTADO\n│   ├── Mutabilidad → cambio controlado\n│   └── Ciclo de vida → nace, se modifica, muere\n└── MEMORIA\n    ├── Asignación → espacio en RAM\n    └── Referencia → dirección simbólica"
+                },
+                {
+                  "id": "t1_2",
+                  "titulo": "Arrays: tejido celular",
+                  "contenido": {
+                    "texto": "Un array es una colección ordenada de elementos del mismo tipo, análogo a un tejido biológico donde células similares se agrupan para formar una estructura funcional. Ejemplo: `int[] presionArterial = {120, 80, 110};` representa una serie de mediciones.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "El índice del array es como la posición de una célula en un tejido.",
+                    "Los arrays multidimensionales son como tejidos estratificados."
+                  ],
+                  "resumenArbol": "ARRAY\n│\n├── TEJIDO\n│   ├── Homogeneidad → mismo tipo\n│   ├── Orden → índice secuencial\n│   └── Longitud → número de células\n├── ACCESO\n│   ├── Directo → por posición\n│   └── Iteración → bucle\n└── OPERACIONES\n    ├── Lectura\n    └── Escritura"
+                },
+                {
+                  "id": "t1_3",
+                  "titulo": "Objetos: células especializadas",
+                  "contenido": {
+                    "texto": "Un objeto es una célula especializada que contiene atributos (propiedades) y métodos (comportamientos). Por ejemplo, una neurona tiene un potencial de membrana (atributo) y la capacidad de transmitir un impulso (método).",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "Los objetos modelan entidades del mundo real con estado y comportamiento.",
+                    "Encapsulación: los detalles internos de la célula están ocultos."
+                  ],
+                  "resumenArbol": "OBJETO\n│\n├── CÉLULA ESPECIALIZADA\n│   ├── Atributos → propiedades\n│   ├── Métodos → funciones\n│   └── Encapsulación → membrana\n├── INSTANCIA\n│   ├── Creación → new\n│   └── Identidad → referencia única\n└── INTERACCIÓN\n    ├── Mensajes → llamadas a métodos\n    └── Estado → mutable"
+                }
+              ]
+            },
+            {
+              "id": "clase2",
+              "titulo": "Módulo 2: Condicionales (if/else) — Reflejos y Homeostasis",
+              "descripcion": "Los condicionales como mecanismos de decisión biológica: reflejos, termorregulación y homeostasis.",
+              "archivos": [],
+              "temas": [
+                {
+                  "id": "t2_1",
+                  "titulo": "Reflejos: condicionales automáticos",
+                  "contenido": {
+                    "texto": "Un reflejo es una respuesta automática e involuntaria a un estímulo. En programación, un `if` evalúa una condición y ejecuta un bloque de código si se cumple, igual que el reflejo patelar (golpe en la rodilla produce extensión de la pierna).",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "El `else` representa la respuesta alternativa cuando la condición es falsa.",
+                    "Las condiciones booleanas son como la presencia o ausencia de un estímulo."
+                  ],
+                  "resumenArbol": "CONDICIONAL\n│\n├── REFLEJO\n│   ├── Estímulo → condición\n│   ├── Respuesta → bloque if\n│   └── Alternativa → else\n├── HOMEOSTASIS\n│   ├── Sensor → comparación\n│   ├── Control → lógica\n│   └── Efectuador → acción\n└── DECISIÓN\n    ├── Binaria → verdadero/falso\n    └── Anidada → if-else if"
+                },
+                {
+                  "id": "t2_2",
+                  "titulo": "Termorregulación: condicionales en la homeostasis",
+                  "contenido": {
+                    "texto": "El cuerpo mantiene su temperatura mediante condicionales: si la temperatura sube, se activa la sudoración; si baja, se activa el tiritar. En programación, usamos `if (temperatura > 37) { sudar(); } else if (temperatura < 36) { tiritar(); } else { normal(); }`.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "Los rangos de tolerancia son similares a los márgenes de error en las comparaciones.",
+                    "Múltiples condiciones se pueden combinar con operadores lógicos (AND, OR)."
+                  ],
+                  "resumenArbol": "TERMORREGULACIÓN\n│\n├── SENSOR\n│   ├── Temperatura actual\n│   └── Umbrales\n├── LÓGICA\n│   ├── > umbral → sudor\n│   ├── < umbral → tiritar\n│   └── normal → mantener\n└── EFECTOR\n    ├── Sudoración\n    ├── Vasoconstricción\n    └── Escalofrío"
+                }
+              ]
+            },
+            {
+              "id": "clase3",
+              "titulo": "Módulo 3: Bucles (for, while) — Ritmos Biológicos y Homeostasis Dinámica",
+              "descripcion": "Los bucles como ritmos naturales: respiración, latido cardíaco, ciclos circadianos.",
+              "archivos": [],
+              "temas": [
+                {
+                  "id": "t3_1",
+                  "titulo": "Respiración: el bucle while",
+                  "contenido": {
+                    "texto": "La respiración es un bucle que se repite mientras el organismo esté vivo: `while (vivo) { inhalar(); exhalar(); }`. En programación, el `while` ejecuta un bloque mientras una condición sea verdadera.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "El riesgo de un bucle infinito equivale a una respiración que nunca termina (asfixia).",
+                    "La condición de salida debe actualizarse dentro del bucle."
+                  ],
+                  "resumenArbol": "BUCLE WHILE\n│\n├── RESPIRACIÓN\n│   ├── Condición → vivo\n│   ├── Cuerpo → inhalar/exhalar\n│   └── Iteración → cada ciclo\n├── CONTROL\n│   ├── Entrada → evaluación\n│   ├── Salida → condición falsa\n│   └── Riesgo → infinito\n└── APLICACIONES\n    ├── Lectura de sensores\n    └── Procesos continuos"
+                },
+                {
+                  "id": "t3_2",
+                  "titulo": "Latido cardíaco: el bucle for",
+                  "contenido": {
+                    "texto": "El corazón late aproximadamente 100,000 veces al día. Un bucle `for` es ideal para un número conocido de repeticiones: `for (int latido = 1; latido <= 100000; latido++) { contraer(); relajar(); }`.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "El `for` compacta inicialización, condición e incremento.",
+                    "Se usa cuando se conoce el número exacto de iteraciones."
+                  ],
+                  "resumenArbol": "BUCLE FOR\n│\n├── LATIDO\n│   ├── Inicialización → primer latido\n│   ├── Condición → hasta límite\n│   └── Incremento → siguiente latido\n├── COMPONENTES\n│   ├── Contador\n│   ├── Límite\n│   └── Paso\n└── USO TÍPICO\n    ├── Recorrer arrays\n    └── Repeticiones fijas"
+                }
+              ]
+            },
+            {
+              "id": "clase4",
+              "titulo": "Módulo 4: Funciones y Procedimientos — Actos Fisiológicos",
+              "descripcion": "Las funciones como órganos o actos: reciben entrada, procesan y devuelven salida.",
+              "archivos": [],
+              "temas": [
+                {
+                  "id": "t4_1",
+                  "titulo": "Digestión: función con parámetros y retorno",
+                  "contenido": {
+                    "texto": "La digestión recibe alimento (parámetros), lo procesa (cuerpo de la función) y devuelve nutrientes (valor de retorno). En programación: `nutrientes digerir(alimento) { ... return nutrientes; }`.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "Las funciones encapsulan comportamiento reutilizable.",
+                    "Los parámetros son como los ingredientes; el retorno es el resultado."
+                  ],
+                  "resumenArbol": "FUNCIÓN\n│\n├── DIGESTIÓN\n│   ├── Parámetros → alimento\n│   ├── Cuerpo → procesamiento\n│   └── Retorno → nutrientes\n├── REUTILIZACIÓN\n│   ├── Llamada múltiple\n│   └── Sin efectos secundarios\n└── ÁMBITO\n    ├── Variables locales\n    └── Alcance limitado"
+                },
+                {
+                  "id": "t4_2",
+                  "titulo": "Sinapsis neuronal: funciones como comunicación",
+                  "contenido": {
+                    "texto": "Una sinapsis es una función que recibe un impulso eléctrico (parámetro) y libera neurotransmisores (efecto). En programación, una función puede tener efectos laterales, como modificar una variable global o imprimir en pantalla.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "Las funciones puras (sin efectos laterales) son como reflejos predecibles.",
+                    "La sobrecarga de funciones permite mismo nombre, diferentes parámetros."
+                  ],
+                  "resumenArbol": "SINAPSIS\n│\n├── COMUNICACIÓN\n│   ├── Entrada → impulso\n│   ├── Procesamiento → integración\n│   └── Salida → neurotransmisores\n├── EFECTOS LATERALES\n│   ├── Modificación de estado\n│   └── Interacción con entorno\n└── RECURSIVIDAD\n    ├── Llamada a sí misma\n    └── Iteración natural"
+                }
+              ]
+            },
+            {
+              "id": "clase5",
+              "titulo": "Módulo 5: Estructuras de Datos — Organización de Tejidos y Órganos",
+              "descripcion": "Pilas, colas, árboles y grafos como sistemas biológicos organizados.",
+              "archivos": [],
+              "temas": [
+                {
+                  "id": "t5_1",
+                  "titulo": "Pila (LIFO): contracción muscular",
+                  "contenido": {
+                    "texto": "La contracción muscular sigue un orden de último en entrar, primero en ejecutarse (LIFO): el último impulso nervioso es el primero que produce la contracción. Una pila en programación funciona igual: `push` añade, `pop` elimina el último agregado.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "Las pilas se usan en el manejo de llamadas a funciones (pila de ejecución).",
+                    "El deshacer (undo) en editores se implementa con una pila."
+                  ],
+                  "resumenArbol": "PILA (LIFO)\n│\n├── MÚSCULO\n│   ├── Contracción → pop\n│   ├── Relajación → push\n│   └── Orden → inverso\n├── OPERACIONES\n│   ├── Apilar → push\n│   ├── Desapilar → pop\n│   └── Cima → top\n└── APLICACIONES\n    ├── Deshacer\n    ├── Evaluación de expresiones\n    └── Recursividad"
+                },
+                {
+                  "id": "t5_2",
+                  "titulo": "Cola (FIFO): flujo sanguíneo",
+                  "contenido": {
+                    "texto": "La sangre fluye por los capilares en orden de llegada: el primer glóbulo rojo que entra es el primero en entregar oxígeno (FIFO). Una cola en programación se usa para tareas en espera, como la impresión de documentos.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "Las colas son fundamentales en sistemas de mensajería y gestión de procesos.",
+                    "La prioridad puede alterar el orden (cola de prioridad)."
+                  ],
+                  "resumenArbol": "COLA (FIFO)\n│\n├── SANGRE\n│   ├── Encolar → push\n│   ├── Desencolar → pop\n│   └── Orden → llegada\n├── OPERACIONES\n│   ├── Enqueue → añadir al final\n│   ├── Dequeue → extraer del frente\n│   └── Frente → peek\n└── APLICACIONES\n    ├── Buffers\n    ├── Planificación de procesos\n    └── Colas de impresión"
+                },
+                {
+                  "id": "t5_3",
+                  "titulo": "Árbol: jerarquía taxonómica",
+                  "contenido": {
+                    "texto": "La clasificación biológica (Reino → Filo → Clase → Orden → Familia → Género → Especie) es un árbol. En programación, los árboles binarios se usan para búsqueda eficiente (árboles de búsqueda binaria).",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "Los árboles representan relaciones jerárquicas (directorio de archivos, estructura de una empresa).",
+                    "El recorrido puede ser en profundidad (DFS) o en anchura (BFS)."
+                  ],
+                  "resumenArbol": "ÁRBOL\n│\n├── TAXONOMÍA\n│   ├── Raíz → Reino\n│   ├── Nodos → categorías\n│   └── Hojas → especies\n├── TIPOS\n│   ├── Binario\n│   ├── AVL\n│   └── B\n├── RECORRIDOS\n│   ├── Preorden\n│   ├── Inorden\n│   └── Postorden\n└── APLICACIONES\n    ├── Bases de datos\n    ├── Compiladores\n    └── Algoritmos de búsqueda"
+                }
+              ]
+            },
+            {
+              "id": "clase6",
+              "titulo": "Módulo 6: Memoria y Almacenamiento — Jerarquías de la Memoria Biológica",
+              "descripcion": "Caché sensorial, RAM de trabajo, disco duro como memoria a largo plazo, ADN como firmware.",
+              "archivos": [],
+              "temas": [
+                {
+                  "id": "t6_1",
+                  "titulo": "Memoria sensorial (caché L1)",
+                  "contenido": {
+                    "texto": "La memoria sensorial retiene información por fracciones de segundo (lo que ves al parpadear). Es la caché de nivel 1 (L1) del cerebro: ultrarápida, pequeña y volátil.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "La jerarquía de memoria optimiza velocidad vs. capacidad.",
+                    "La caché aprovecha la localidad temporal y espacial."
+                  ],
+                  "resumenArbol": "CACHÉ L1\n│\n├── SENSORIAL\n│   ├── Velocidad → muy alta\n│   ├── Capacidad → muy baja\n│   └── Volatilidad → instantánea\n├── LOCALIDAD\n│   ├── Temporal → datos recientes\n│   └── Espacial → datos adyacentes\n└── UBICACIÓN\n    ├── Dentro del núcleo\n    └── Registros"
+                },
+                {
+                  "id": "t6_2",
+                  "titulo": "Memoria RAM: memoria de trabajo",
+                  "contenido": {
+                    "texto": "La memoria de trabajo (lóbulo frontal) retiene información por minutos (ej. recordar un número mientras se calcula). Es la RAM: rápida, volátil, de capacidad media.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "La RAM se direcciona por bytes y se accede aleatoriamente.",
+                    "La memoria virtual amplía la RAM usando el disco duro."
+                  ],
+                  "resumenArbol": "RAM\n│\n├── MEMORIA DE TRABAJO\n│   ├── Velocidad → alta\n│   ├── Capacidad → media\n│   └── Volatilidad → al apagar se pierde\n├── DIRECCIONAMIENTO\n│   ├── Celdas (bytes)\n│   └── Acceso aleatorio\n└── GESTIÓN\n    ├── Asignación dinámica\n    └── Recolección de basura"
+                },
+                {
+                  "id": "t6_3",
+                  "titulo": "Disco duro (SSD): memoria a largo plazo",
+                  "contenido": {
+                    "texto": "La memoria a largo plazo (hipocampo + corteza) almacena información por años. Es el disco duro o SSD: lento, gran capacidad, persistente.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "El sistema de archivos organiza los datos en directorios y archivos.",
+                    "Los índices de base de datos son como marcadores epigenéticos para búsqueda rápida."
+                  ],
+                  "resumenArbol": "DISCO DURO (SSD)\n│\n├── MEMORIA LARGO PLAZO\n│   ├── Velocidad → baja\n│   ├── Capacidad → muy alta\n│   └── Persistencia → no volátil\n├── ORGANIZACIÓN\n│   ├── Archivos\n│   ├── Directorios\n│   └── Sistema de archivos\n└── ÍNDICES\n    ├── Búsqueda rápida\n    └── Epigenética digital"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sem2",
+          "titulo": "Semestre II: Sistemas, Redes y Evolución (Paradigmas Emergentes)",
+          "filosofia": "De los órganos al ecosistema digital",
+          "clases": [
+            {
+              "id": "clase7",
+              "titulo": "Módulo 7: Sistemas Operativos — El Sistema Nervioso Autónomo y Endocrino",
+              "descripcion": "El SO como sistema nervioso autónomo que gestiona recursos; llamadas al sistema como hormonas.",
+              "archivos": [],
+              "temas": [
+                {
+                  "id": "t7_1",
+                  "titulo": "Planificación de procesos: latido cardíaco del SO",
+                  "contenido": {
+                    "texto": "El planificador del sistema operativo decide qué proceso ejecutar, similar al sistema nervioso autónomo que regula el ritmo cardíaco sin intervención consciente.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "Algoritmos de planificación: Round Robin, FIFO, Prioridades.",
+                    "El cambio de contexto es como la sístole y diástole."
+                  ],
+                  "resumenArbol": "SISTEMA OPERATIVO\n│\n├── SISTEMA NERVIOSO AUTÓNOMO\n│   ├── Gestión de recursos\n│   ├── Planificación de procesos\n│   └── Interrupciones\n├── LLAMADAS AL SISTEMA\n│   ├── Hormonas digitales\n│   └── API del kernel\n└── COMPONENTES\n    ├── Kernel\n    ├── Drivers\n    └── Interfaz de usuario"
+                },
+                {
+                  "id": "t7_2",
+                  "titulo": "Memoria virtual: homeostasis de la RAM",
+                  "contenido": {
+                    "texto": "La memoria virtual permite que un proceso use más memoria de la disponible físicamente, trasladando datos al disco. Es similar a la redistribución de recursos en el cuerpo cuando hay escasez de glucosa.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "El paginado y la segmentación son técnicas de asignación.",
+                    "La fragmentación es análoga a la acumulación de desechos celulares."
+                  ],
+                  "resumenArbol": "MEMORIA VIRTUAL\n│\n├── HOMEOSTASIS\n│   ├── Expansión más allá de RAM\n│   ├── Paginación\n│   └── Segmentación\n├── GESTIÓN\n│   ├── Tabla de páginas\n│   ├── Fallo de página\n│   └── Reemplazo (LRU, FIFO)\n└── BENEFICIOS\n    ├── Aislamiento entre procesos\n    └── Ejecución de programas grandes"
+                }
+              ]
+            },
+            {
+              "id": "clase8",
+              "titulo": "Módulo 8: Bases de Datos — La Memoria a Largo Plazo y los Sistemas de Almacenamiento",
+              "descripcion": "SQL como memoria relacional, NoSQL como memoria asociativa, índices como marcadores epigenéticos.",
+              "archivos": [],
+              "temas": [
+                {
+                  "id": "t8_1",
+                  "titulo": "SQL: memoria episódica y semántica",
+                  "contenido": {
+                    "texto": "Una base de datos SQL almacena información estructurada en tablas relacionadas, como la memoria episódica (hechos vividos) y la semántica (conceptos). Ejemplo: hospital con tablas de pacientes, médicos y citas.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "Las claves primarias y foráneas establecen relaciones.",
+                    "Las consultas SQL son como la recuperación consciente de recuerdos."
+                  ],
+                  "resumenArbol": "BASE DE DATOS SQL\n│\n├── MEMORIA RELACIONAL\n│   ├── Tablas → entidades\n│   ├── Filas → registros\n│   └── Columnas → atributos\n├── OPERACIONES\n│   ├── SELECT → recuperar\n│   ├── INSERT → guardar\n│   ├── UPDATE → modificar\n│   └── DELETE → olvidar\n└── ÍNDICES\n    ├── Marcadores epigenéticos\n    └── Búsqueda acelerada"
+                },
+                {
+                  "id": "t8_2",
+                  "titulo": "NoSQL: memoria asociativa",
+                  "contenido": {
+                    "texto": "Las bases de datos NoSQL (documentales, clave-valor, grafos) modelan información no estructurada, como la memoria asociativa humana (un olor evoca un recuerdo).",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "MongoDB (documentos), Redis (clave-valor), Neo4j (grafos).",
+                    "Escalabilidad horizontal como el crecimiento de una colonia de bacterias."
+                  ],
+                  "resumenArbol": "NoSQL\n│\n├── MEMORIA ASOCIATIVA\n│   ├── Documentos → JSON\n│   ├── Clave-valor → diccionario\n│   └── Grafos → relaciones\n├── CARACTERÍSTICAS\n│   ├── Sin esquema fijo\n│   ├── Escalabilidad horizontal\n│   └── Alta disponibilidad\n└── APLICACIONES\n    ├── Redes sociales\n    ├── Carritos de compra\n    └── Análisis de grafos"
+                }
+              ]
+            },
+            {
+              "id": "clase9",
+              "titulo": "Módulo 9: Redes y Comunicaciones — El Ecosistema y la Sinapsis Colectiva",
+              "descripcion": "Internet como ecosistema global; protocolos como lenguaje común; API como sinapsis.",
+              "archivos": [],
+              "temas": [
+                {
+                  "id": "t9_1",
+                  "titulo": "Modelo OSI: capas de comunicación biológica",
+                  "contenido": {
+                    "texto": "El modelo OSI (7 capas) es análogo a la comunicación entre organismos: desde la señal eléctrica (física) hasta la aplicación (interacción social). Cada capa añade información, como los recubrimientos de mielina en los axones.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "TCP/IP es el protocolo dominante en Internet (como el lenguaje humano).",
+                    "Los puertos son como receptores de membrana específicos."
+                  ],
+                  "resumenArbol": "REDES\n│\n├── ECOSISTEMA DIGITAL\n│   ├── Nodos → organismos\n│   ├── Enlaces → simbiosis\n│   └── Protocolos → lenguaje\n├── MODELO OSI\n│   ├── Física → electricidad\n│   ├── Enlace → tramas\n│   ├── Red → IP\n│   ├── Transporte → TCP/UDP\n│   ├── Sesión → diálogo\n│   ├── Presentación → formato\n│   └── Aplicación → HTTP\n└── SINAPSIS (API)\n    ├── Solicitud → neurotransmisor\n    ├── Respuesta → acción\n    └── Contrato → especificación"
+                },
+                {
+                  "id": "t9_2",
+                  "titulo": "Cliente-servidor: relación simbiótica",
+                  "contenido": {
+                    "texto": "En la simbiosis, dos organismos se benefician mutuamente. En computación, el cliente solicita un recurso y el servidor lo provee (ej. abeja-flor).",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "Las arquitecturas peer-to-peer son como redes de cooperación sin jerarquía.",
+                    "Las colas de mensajes (RabbitMQ) son como sistemas de comunicación neuronal."
+                  ],
+                  "resumenArbol": "CLIENTE-SERVIDOR\n│\n├── SIMBIOSIS\n│   ├── Cliente → solicita\n│   ├── Servidor → provee\n│   └── Intercambio → beneficio mutuo\n├── PROTOCOLOS\n│   ├── HTTP/HTTPS\n│   ├── WebSocket\n│   └── FTP\n└── ARQUITECTURAS\n    ├── Monolítica\n    ├── Microservicios\n    └── Sin servidor (serverless)"
+                }
+              ]
+            },
+            {
+              "id": "clase10",
+              "titulo": "Módulo 10: Programación Orientada a Objetos — Diferenciación Celular y Genética",
+              "descripcion": "Clases como células madre, herencia como diferenciación, polimorfismo como adaptación.",
+              "archivos": [],
+              "temas": [
+                {
+                  "id": "t10_1",
+                  "titulo": "Clases y objetos: célula madre y células especializadas",
+                  "contenido": {
+                    "texto": "Una clase es una célula madre: define un plan general. Un objeto es una célula especializada (neurona, hepatocito) que sigue ese plan pero con atributos concretos.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "El constructor es como la señal que inicia la diferenciación.",
+                    "La encapsulación protege el interior de la célula."
+                  ],
+                  "resumenArbol": "POO\n│\n├── CÉLULA MADRE (CLASE)\n│   ├── Atributos → propiedades\n│   ├── Métodos → comportamientos\n│   └── Constructor → nacimiento\n├── OBJETO\n│   ├── Instancia única\n│   └── Estado propio\n└── ENCAPSULACIÓN\n    ├── Público → membrana permeable\n    ├── Privado → núcleo\n    └── Protegido → herencia"
+                },
+                {
+                  "id": "t10_2",
+                  "titulo": "Herencia y polimorfismo: diferenciación celular",
+                  "contenido": {
+                    "texto": "La herencia permite que una clase hija herede atributos y métodos de la clase padre, como una neurona desciende de una célula madre embrionaria. El polimorfismo permite que diferentes células respondan al mismo estímulo de manera específica (ej. contracción del corazón vs. del intestino).",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "La sobrescritura de métodos (override) es la especialización funcional.",
+                    "Las clases abstractas son como células madre parcialmente diferenciadas."
+                  ],
+                  "resumenArbol": "HERENCIA\n│\n├── DIFERENCIACIÓN\n│   ├── Clase padre → célula madre\n│   ├── Clase hija → célula especializada\n│   └── extends → herencia simple\n├── POLIMORFISMO\n│   ├── Mismo mensaje\n│   ├── Respuesta distinta\n│   └── Sobrescritura (override)\n└── INTERFAZ\n    ├── Contrato\n    └── Receptores de membrana"
+                }
+              ]
+            },
+            {
+              "id": "clase11",
+              "titulo": "Módulo 11: Patrones de Diseño — Arquitectura de Órganos y Soluciones Evolutivas",
+              "descripcion": "Patrones recurrentes en la naturaleza aplicados al software.",
+              "archivos": [],
+              "temas": [
+                {
+                  "id": "t11_1",
+                  "titulo": "Singleton: el corazón",
+                  "contenido": {
+                    "texto": "El corazón es una instancia única en el cuerpo. En programación, el patrón Singleton garantiza que una clase tenga solo una instancia y proporciona un punto de acceso global a ella.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "Útil para recursos compartidos (configuración, conexión a base de datos).",
+                    "Puede introducir acoplamiento global."
+                  ],
+                  "resumenArbol": "SINGLETON\n│\n├── CORAZÓN\n│   ├── Única instancia\n│   ├── Acceso global\n│   └── Latido constante\n├── IMPLEMENTACIÓN\n│   ├── Constructor privado\n│   ├── Método estático getInstance\n│   └── Instancia estática\n└── USOS\n    ├── Logger\n    ├── Configuración\n    └── Pool de conexiones"
+                },
+                {
+                  "id": "t11_2",
+                  "titulo": "Observer: sistema nervioso",
+                  "contenido": {
+                    "texto": "El sistema nervioso notifica a todos los sensores cuando ocurre un estímulo (evento). El patrón Observer permite que un objeto (sujeto) notifique a una lista de observadores cuando cambia su estado.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "Ampliamente usado en interfaces gráficas (eventos).",
+                    "Implementación de bus de eventos."
+                  ],
+                  "resumenArbol": "OBSERVER\n│\n├── SISTEMA NERVIOSO\n│   ├── Sujeto → estímulo\n│   ├── Observadores → sensores\n│   └── Notificación → evento\n├── COMPONENTES\n│   ├── Suscribir (attach)\n│   ├── Desuscribir (detach)\n│   └── Notificar (notify)\n└── APLICACIONES\n    ├── MVC (Modelo-Vista-Controlador)\n    ├── Manejo de eventos\n    └── Programación reactiva"
+                },
+                {
+                  "id": "t11_3",
+                  "titulo": "Factory: célula madre",
+                  "contenido": {
+                    "texto": "Una fábrica de objetos (Factory) crea instancias sin especificar la clase exacta, similar a una célula madre que produce diferentes tipos celulares según la necesidad.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "Desacopla la creación del objeto de su uso.",
+                    "Útil para familias de objetos relacionados."
+                  ],
+                  "resumenArbol": "FACTORY\n│\n├── CÉLULA MADRE\n│   ├── Crea objetos especializados\n│   ├── Oculta la lógica de creación\n│   └── Devuelve interfaz común\n├── TIPOS\n│   ├── Simple Factory\n│   ├── Factory Method\n│   └── Abstract Factory\n└── VENTAJAS\n    ├── Desacoplamiento\n    └── Centralización"
+                }
+              ]
+            },
+            {
+              "id": "clase12",
+              "titulo": "Módulo 12: Arquitectura de Software y DevOps — Fisiología de Sistemas Complejos",
+              "descripcion": "Arquitectura como fisiología; DevOps como sistema inmunológico y endocrino; CI/CD como metabolismo continuo.",
+              "archivos": [],
+              "temas": [
+                {
+                  "id": "t12_1",
+                  "titulo": "Arquitectura de software: fisiología del sistema",
+                  "contenido": {
+                    "texto": "La arquitectura define cómo interactúan los componentes (órganos) para mantener la homeostasis del programa. Patrones como microservicios son análogos a órganos especializados que se comunican mediante APIs (sinapsis).",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "La escalabilidad es como el crecimiento muscular (hipertrofia).",
+                    "La resiliencia es la capacidad de recuperación del sistema inmune."
+                  ],
+                  "resumenArbol": "ARQUITECTURA DE SOFTWARE\n│\n├── FISIOLOGÍA\n│   ├── Componentes → órganos\n│   ├── Conectores → tejidos\n│   └── Flujo de datos → sangre\n├── ESTILOS\n│   ├── Monolítica → organismo simple\n│   ├── Microservicios → órganos independientes\n│   └── Event-driven → sistema nervioso\n└── ATRIBUTOS\n    ├── Escalabilidad\n    ├── Resiliencia\n    └── Mantenibilidad"
+                },
+                {
+                  "id": "t12_2",
+                  "titulo": "DevOps: sistema inmunológico y endocrino",
+                  "contenido": {
+                    "texto": "DevOps combina desarrollo (anabolismo) y operaciones (catabolismo). El sistema inmunológico monitorea la salud y combate errores; el sistema endocrino despliega cambios controlados (hormonas). CI/CD es el metabolismo continuo: integración y despliegue automáticos.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "El monitoreo (observabilidad) es como los sensores corporales.",
+                    "La automatización de pruebas es como los reflejos inmunológicos."
+                  ],
+                  "resumenArbol": "DEVOPS\n│\n├── SISTEMA INMUNOLÓGICO\n│   ├── Monitoreo → salud\n│   ├── Alertas → síntomas\n│   └── Autocuración → reparación\n├── SISTEMA ENDOCRINO\n│   ├── Despliegue → hormona\n│   ├── Configuración → regulación\n│   └── Escalado → respuesta\n└── CI/CD\n    ├── Integración continua → metabolismo\n    ├── Entrega continua → circulación\n    └── Despliegue continuo → mitosis"
+                },
+                {
+                  "id": "t12_3",
+                  "titulo": "Tendencias 2026: Computación neuromórfica y IA agéntica",
+                  "contenido": {
+                    "texto": "La computadora neuromórfica BRIGHT (2026) emula neuronas con LEDs, reduciendo consumo energético. La IA agéntica convierte a los modelos en operadores autónomos, y las bases de datos vectoriales permiten memoria contextual. La biología sintética programa células vivas como si fueran software.",
+                    "imagen": "",
+                    "audio": "",
+                    "video": "",
+                    "quiz": null
+                  },
+                  "consideraciones": [
+                    "La máquina de Turing biológica podría programar la vida.",
+                    "La ingeniería de software se convertirá en orquestación de ecosistemas."
+                  ],
+                  "resumenArbol": "PARADIGMAS 2026+\n│\n├── COMPUTACIÓN NEUROMÓRFICA\n│   ├── LEDs → sinapsis\n│   ├── Eficiencia energética\n│   └── Plasticidad\n├── IA AGÉNTICA\n│   ├── Autonomía\n│   ├── Memoria contextual\n│   └── Razonamiento\n├── BASES DE DATOS VECTORIALES\n│   ├── Memoria episódica\n│   └── Búsqueda semántica\n└── BIOLOGÍA SINTÉTICA\n    ├── ADN como código\n    ├── Células como programas\n    └── Bioingeniería"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+        // ======================== LÓGICA SIN LOGIN ========================
+        let progresoUsuario = {};
+        let temaSeleccionado = null;
+
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById('toast');
+            const msgSpan = document.getElementById('toastMsg');
+            msgSpan.innerText = mensaje;
+            toast.style.display = 'flex';
+            setTimeout(() => toast.style.display = 'none', 3000);
+        }
+
+        function actualizarProgresoStats() {
+            const total = document.querySelectorAll('.tema-item').length;
+            const completados = Object.keys(progresoUsuario).length;
+            const porcentaje = total ? Math.round((completados / total) * 100) : 0;
+            document.getElementById('progresoStats').innerText = `${porcentaje}% (${completados}/${total})`;
+        }
+
+        function cargarProgresoLocal() {
+            const guardado = localStorage.getItem('progreso_anonimo');
+            progresoUsuario = guardado ? JSON.parse(guardado) : {};
+        }
+
+        function guardarProgresoLocal() {
+            localStorage.setItem('progreso_anonimo', JSON.stringify(progresoUsuario));
+            actualizarProgresoStats();
+        }
+
+        function marcarTemaCompletado(tema, puntaje = null) {
+            if (progresoUsuario[tema.id]) {
+                mostrarToast('Tema ya completado');
+                return;
+            }
+            progresoUsuario[tema.id] = true;
+            guardarProgresoLocal();
+            mostrarToast(`¡Tema completado!${puntaje !== null ? ` Puntaje: ${puntaje}%` : ''}`);
+            const liTema = document.querySelector(`.tema-item[data-tema-id="${tema.id}"]`);
+            if (liTema) {
+                liTema.querySelector('i').className = 'fas fa-check-circle completado-badge';
+                liTema.classList.add('completado');
+            }
+            document.getElementById('btnCompletarTema').style.display = 'none';
+        }
+
+        function construirArbol() {
+            const contenedor = document.getElementById('arbolNavegacion');
+            contenedor.innerHTML = '';
+            const trayecto = estructuraGlobal.trayectos[0];
+            const ul = document.createElement('ul'); ul.className = 'tree';
+            trayecto.semestres.forEach(semestre => {
+                const liSem = document.createElement('li');
+                const detailsSem = document.createElement('details');
+                const summarySem = document.createElement('summary');
+                summarySem.innerHTML = `<i class="fas fa-calendar-alt"></i> ${semestre.titulo}`;
+                detailsSem.appendChild(summarySem);
+                const ulClases = document.createElement('ul');
+                semestre.clases.forEach(clase => {
+                    const liClase = document.createElement('li');
+                    const detailsClase = document.createElement('details');
+                    const summaryClase = document.createElement('summary');
+                    summaryClase.innerHTML = `<i class="fas fa-chalkboard"></i> ${clase.titulo}`;
+                    detailsClase.appendChild(summaryClase);
+                    const ulTemas = document.createElement('ul');
+                    clase.temas.forEach(tema => {
+                        const liTema = document.createElement('li');
+                        liTema.className = 'tema-item';
+                        liTema.setAttribute('data-tema-id', tema.id);
+                        const icon = document.createElement('i');
+                        icon.className = progresoUsuario[tema.id] ? 'fas fa-check-circle completado-badge' : 'far fa-circle';
+                        const span = document.createElement('span');
+                        span.textContent = tema.titulo;
+                        liTema.appendChild(icon);
+                        liTema.appendChild(span);
+                        liTema.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            mostrarTema(tema, clase, semestre, trayecto);
+                        });
+                        ulTemas.appendChild(liTema);
+                    });
+                    detailsClase.appendChild(ulTemas);
+                    liClase.appendChild(detailsClase);
+                    ulClases.appendChild(liClase);
+                });
+                detailsSem.appendChild(ulClases);
+                liSem.appendChild(detailsSem);
+                ul.appendChild(liSem);
+            });
+            contenedor.appendChild(ul);
+            actualizarProgresoStats();
+        }
+
+        function getPrimerTema() {
+            const trayecto = estructuraGlobal.trayectos[0];
+            for (const semestre of trayecto.semestres) {
+                for (const clase of semestre.clases) {
+                    if (clase.temas.length > 0) return { tema: clase.temas[0], clase, semestre, trayecto };
+                }
+            }
+            return null;
+        }
+
+        function mostrarTema(tema, clase, semestre, trayecto) {
+            temaSeleccionado = { tema, clase, semestre, trayecto };
+            const container = document.getElementById('contenidoTema');
+            const contenido = tema.contenido;
+            let html = `<h2>${tema.titulo}</h2>`;
+            if (clase.descripcion) html += `<p><em>📖 ${clase.descripcion}</em></p>`;
+            if (clase.archivos && clase.archivos.length > 0) {
+                html += `<h3>📂 Material de apoyo</h3><ul>`;
+                clase.archivos.forEach(arch => { html += `<li><a href="${arch.url}" target="_blank" download><i class="fas fa-download"></i> ${arch.nombre}</a></li>`; });
+                html += `</ul>`;
+            }
+            if (contenido.texto) html += `<p>${contenido.texto.replace(/\n/g, '<br>')}</p>`;
+            if (contenido.imagen) html += `<img src="${contenido.imagen}" style="max-width:100%; border-radius:1rem; margin:1rem 0;" onerror="this.style.display='none'">`;
+            if (contenido.audio) html += `<audio controls style="width:100%; margin:1rem 0;"><source src="${contenido.audio}" type="audio/mpeg">Tu navegador no soporta audio.</audio>`;
+            if (contenido.video) html += `<iframe width="100%" height="315" src="${contenido.video}" frameborder="0" allowfullscreen style="border-radius:1rem; margin:1rem 0;"></iframe>`;
+            if (contenido.quiz) {
+                html += `<div class="quiz" data-quiz='${JSON.stringify(contenido.quiz)}'><h3>📝 Cuestionario</h3><p>${contenido.quiz.pregunta}</p>`;
+                contenido.quiz.opciones.forEach((opc, idx) => { html += `<div><input type="radio" name="quiz" value="${idx}"> ${opc}</div>`; });
+                html += `<button id="responderQuiz" class="btn-submit" style="margin-top:0.5rem;">Responder</button><div id="feedbackQuiz"></div></div>`;
+            }
+            if (tema.consideraciones && tema.consideraciones.length > 0) { html += `<h3>📌 Consideraciones</h3><ul>${tema.consideraciones.map(c => `<li>${c}</li>`).join('')}</ul>`; }
+            if (tema.consideraciones_extra && tema.consideraciones_extra.length > 0) {
+                html += `<details class="extra-details"><summary><i class="fas fa-book-open"></i> Consideraciones adicionales</summary>`;
+                tema.consideraciones_extra.forEach(c => { html += `<div class="extra-text">${c}</div>`; });
+                html += `</details>`;
+            }
+            if (tema.citas && tema.citas.length > 0) {
+                html += `<details class="extra-details"><summary><i class="fas fa-quote-right"></i> Cita bibliográfica</summary>`;
+                tema.citas.forEach(cita => { html += `<div class="cita-texto"><strong>${cita.autor}</strong>: “${cita.texto}”<br><em>${cita.referencia}</em></div>`; });
+                html += `</details>`;
+            }
+            if (tema.resumenArbol) { html += `<div class="arbol-resumen"><pre>${tema.resumenArbol}</pre></div>`; }
+            container.innerHTML = html;
+            const btnCompletar = document.getElementById('btnCompletarTema');
+            if (progresoUsuario[tema.id]) {
+                btnCompletar.style.display = 'none';
+            } else {
+                btnCompletar.style.display = 'block';
+                btnCompletar.onclick = () => marcarTemaCompletado(tema);
+            }
+            if (contenido.quiz) {
+                const quizData = contenido.quiz;
+                const responderBtn = document.getElementById('responderQuiz');
+                if (responderBtn) {
+                    responderBtn.addEventListener('click', () => {
+                        const seleccion = document.querySelector('input[name="quiz"]:checked');
+                        if (!seleccion) { alert('Selecciona una respuesta'); return; }
+                        const respuesta = parseInt(seleccion.value);
+                        if (respuesta === quizData.correcta) {
+                            document.getElementById('feedbackQuiz').innerHTML = `<span style="color:green;">✅ ${quizData.feedback || '¡Correcto!'}</span>`;
+                            if (!progresoUsuario[tema.id]) marcarTemaCompletado(tema, 100);
+                        } else {
+                            document.getElementById('feedbackQuiz').innerHTML = `<span style="color:red;">❌ Incorrecto. ${quizData.feedback || 'Inténtalo de nuevo.'}</span>`;
+                        }
+                    });
+                }
+            }
+        }
+
+        function initDarkMode() {
+            const darkMode = localStorage.getItem('darkMode') === 'true';
+            if (darkMode) document.body.classList.add('dark-mode');
+            const btn = document.getElementById('darkModeToggle');
+            btn.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+                btn.innerHTML = document.body.classList.contains('dark-mode') ? '<i class="fas fa-sun"></i> Modo claro' : '<i class="fas fa-moon"></i> Modo oscuro';
+            });
+            btn.innerHTML = darkMode ? '<i class="fas fa-sun"></i> Modo claro' : '<i class="fas fa-moon"></i> Modo oscuro';
+        }
+
+        function initDrawer() {
+            const profileBtn = document.getElementById('profileBtn');
+            const drawer = document.getElementById('profileDrawer');
+            const overlay = document.getElementById('drawerOverlay');
+            const closeBtn = document.getElementById('closeDrawerBtn');
+            function openDrawer() { drawer.classList.add('open'); overlay.classList.add('open'); }
+            function closeDrawer() { drawer.classList.remove('open'); overlay.classList.remove('open'); }
+            profileBtn.addEventListener('click', openDrawer);
+            closeBtn.addEventListener('click', closeDrawer);
+            overlay.addEventListener('click', closeDrawer);
+            closeDrawer();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initDarkMode();
+            initDrawer();
+            cargarProgresoLocal();
+            construirArbol();
+            const primerTema = getPrimerTema();
+            if (primerTema) mostrarTema(primerTema.tema, primerTema.clase, primerTema.semestre, primerTema.trayecto);
+        });
+    </script>
+</body>
+</html>
